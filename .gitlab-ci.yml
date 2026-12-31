@@ -1,0 +1,11 @@
+# GitLab CI for dmx-web
+
+include:
+  - project: 'randomnoun/randomnoun-gitlab-ci-template'
+    ref: main
+    file: '/java/.gitlab-ci-template.yml'
+
+variables:
+  # a war: it goes to github packages and the github release, but not to maven central
+  PUBLISH_CENTRAL: "false"
+  GITHUB_ARTIFACT_SPECS: "war:.war: jar:-sources.jar:sources"
