@@ -236,8 +236,8 @@ public class ShowUtilsTest extends TestCase {
 	private Long evalLong(TopLevelExpression expr, Map functions, long x, long y, long n) {
     	String exprString = null;
     	try {
-    		
-    		exprString = ExpressionUtil.expressionToString(expr);
+    		ExpressionUtil eu = new ExpressionUtil();
+    		exprString = eu.expressionToString(expr);
     		logger.info("Evaluating '" + exprString + "' with x=" + x + ", y=" + y + ", n=" + n);
 	        Evaluator evaluator = new Evaluator();
 	        EvalContext evalContext = new EvalContext();
