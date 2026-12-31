@@ -11,41 +11,45 @@
     <parent>
         <artifactId>parent-pom</artifactId>
         <groupId>com.randomnoun.build</groupId>
-        <version>1.25</version>
+        <version>1.40</version>
     </parent>
 
 
     <dependencies>
         <dependency>
-            <groupId>junit</groupId>
-            <artifactId>junit</artifactId>
-            <scope>test</scope>
-        </dependency>
-        
-        
-        <dependency>
-            <groupId>org.apache.logging.log4j</groupId>
-            <artifactId>log4j-core</artifactId>
-        </dependency>
-
-        <dependency>
             <groupId>com.randomnoun.common</groupId>
-            <artifactId>log4j-one-bridge</artifactId>
-            <version>0.0.1</version>
+            <artifactId>common-public</artifactId>
+            <version>1.0.37</version>
         </dependency>
+        
         <dependency>
             <groupId>com.randomnoun.common</groupId>
             <artifactId>log4j-one</artifactId>
-            <version>1.0.0</version>
+            <version>1.0.1</version>
         </dependency>
-
         <dependency>
             <groupId>com.randomnoun.common</groupId>
-            <artifactId>common-public</artifactId>
-            <version>1.0.29</version>
-            <type>jar</type>
+            <artifactId>log4j-one-bridge</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-core</artifactId>
+            <version>2.26.1</version>
+        </dependency>
+        <!-- quartz and apache commons http use slf4j. slf4j used to be on the server classpath (for the hdf5 jni libs), but we don't use those any more -->
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-reload4j</artifactId>
+            <version>2.0.19</version>
+        </dependency>
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+            <version>2.0.19</version>
             <scope>compile</scope>
         </dependency>
+        
         <!--  this needs to be a provided dependancy, otherwise there's problems
           the DLL being loaded by it and expired classloaders in tomcat
         
@@ -91,7 +95,7 @@
         <dependency>
             <groupId>org.apache.struts</groupId>
             <artifactId>struts2-core</artifactId>
-            <version>7.0.3</version>
+            <version>7.5.0</version>
         </dependency>
 
         
@@ -105,9 +109,6 @@
 		    <artifactId>jakarta.servlet.jsp.jstl</artifactId>
 		    <version>3.0.1</version>
 		</dependency>
-
-        
-
 
         <dependency>
             <groupId>org.rxtx</groupId>
@@ -128,18 +129,21 @@
         <dependency>
             <groupId>commons-httpclient</groupId>
             <artifactId>commons-httpclient</artifactId>
+            <version>3.1</version><!-- TODO bump -->
             <type>jar</type>
             <scope>compile</scope>
         </dependency>
         <dependency>
             <groupId>commons-fileupload</groupId>
             <artifactId>commons-fileupload</artifactId>
+            <version>1.6.0</version><!-- TODO bump -->
             <type>jar</type>
             <scope>compile</scope>
         </dependency>
         <dependency>
             <groupId>commons-io</groupId>
             <artifactId>commons-io</artifactId>
+            <version>2.22.0</version>
             <type>jar</type>
             <scope>compile</scope>
         </dependency>
@@ -163,6 +167,13 @@
             <groupId>javax.activation</groupId>
             <artifactId>activation</artifactId>
             <version>1.1.1</version>
+        </dependency>
+        
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <scope>test</scope>
+            <version>4.13.2</version>
         </dependency>
 
     </dependencies>
