@@ -178,8 +178,8 @@
 
     </dependencies>
     <scm>
-        <connection>scm:git:ssh://git@gitlab.dev.randomnoun:2222/randomnoun/dmx-web.git</connection>
-        <developerConnection>scm:git:ssh://git@gitlab.dev.randomnoun:2222/randomnoun/dmx-web.git</developerConnection>
+        <connection>scm:git:http://gitlab.dev.randomnoun/randomnoun/dmx-web.git</connection>
+        <developerConnection>scm:git:http://gitlab.dev.randomnoun/randomnoun/dmx-web.git</developerConnection>
         <url>http://gitlab.dev.randomnoun/randomnoun/dmx-web</url>
     </scm>
     <build>
